@@ -1,0 +1,139 @@
+Reset
+*, *::before, *::after {
+  box-sizing: border-box;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+:root {
+  --hue-neutral: 200;
+  --hue-wrong: 0;
+  --hue-correct: 145;
+}
+
+body {
+  --hue: var(--hue-neutral);
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  background-size: 400% 400%;
+  animation: gradientShift 10s ease infinite;
+  display: flex;
+  flex-direction: column; 
+  color: #d4cece;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.navbar {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  backdrop-filter: blur(6px);
+  text-align: center;
+  padding: 15px 0;
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #ffeb3b;
+  text-shadow: 0 0 10px #ffeb3b, 0 0 20px #fff;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from {
+    text-shadow: 0 0 10px #fff, 0 0 20px #ffeb3b, 0 0 30px #ffeb3b;
+  }
+  to {
+    text-shadow: 0 0 20px #fff, 0 0 40px #ffd700, 0 0 60px #ffeb3b;
+  }
+}
+
+.container {
+  margin: 120px auto;
+  width: 600px;
+  max-width: 90%;
+  background: rgba(158, 172, 219, 0.1); 
+  padding: 40px 60px;
+  border-radius: 15px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.37);
+  backdrop-filter: blur(10px);
+  text-align: center;
+}
+
+.tagline {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 30px;
+  color: #f0f0f0;
+  text-shadow: 0 0 5px rgba(0,0,0,0.3);
+}
+
+.btn-grid {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: 15px;
+  margin: 10px 0;
+}
+
+button {
+  background-color: #778da9;
+  color: #e0e1dd;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 30px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn.correct {
+  background-color: #4caf50 !important; 
+  color: #e0e1dd;
+}
+
+.btn.wrong {
+  background-color: #f44336 !important; 
+  color: #e0e1dd;
+}
+
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+  background-color: #1b263b;
+}
+
+.start-btn, .next-btn {
+  font-size: 1.5rem;
+  font-weight: bold;
+  padding: 10px 20px;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.btn.correct {
+  background-color: #4caf50 !important;
+}
+
+.btn.wrong {
+  background-color: #f44336 !important;
+}
+
+.hide {
+  display: none;
+}
